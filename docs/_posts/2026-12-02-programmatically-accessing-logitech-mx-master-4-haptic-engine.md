@@ -3,11 +3,11 @@ title: "Programmatically accessing Logitech MX Master 4 haptic engine"
 tags: logitech haptic
 ---
 
-I [recently](https://fosstodon.org/@nurkiewicz/117585811816142898) bought [Logitech MX Master 4](https://link.amazon/B0iNgvs7t) (affiliate link).
-Definitely better than Apple Magic Mouse, but the bar isn't very high.
+I [recently](https://fosstodon.org/@nurkiewicz/117585811816142898) bought the [Logitech MX Master 4](https://link.amazon/B0iNgvs7t) (affiliate link).
+Definitely better than the Apple Magic Mouse, but the bar isn't very high.
 Anyway, one of the features of the 4th generation of this mouse is the haptic engine.
 The mouse can vibrate on certain actions, configurable via proprietary [Logi Options+](https://www.logitech.com/en-us/software/logi-options-plus) software.
-By default it supports Adobe Photoshop or Figma, and Zoom with a plugin.
+By default, it supports Adobe Photoshop and Figma, and Zoom with a plugin.
 But what if we could control the vibration ourselves, whenever we feel like it?
 
 Straight to the point, here's the source code:
@@ -81,10 +81,10 @@ def main() -> None:
 ```
 
 Full source code available [on GitHub](https://github.com/nurkiewicz/mx4-haptic).
-The script uses [HID++](https://openlogi.org/hidpp) vendor protocol, developed by Logitech.
-BTW there's an entire [OpenLogi](https://openlogi.org/) initiative, open source alternative to Logi Options+.
+The script uses [HID++](https://openlogi.org/hidpp), a vendor protocol developed by Logitech.
+BTW, there's an entire [OpenLogi](https://openlogi.org/) initiative, an open source alternative to Logi Options+.
 The crucial part of the code is pushing a binary message to `h` device.
-The message contains one out of 15 different signals (`params`) which translate to different vibration frequencies ("melodies"):
+The message contains one out of 15 different signals (`params`) which translate to different vibration patterns ("melodies"):
 
 ```python
 VID, PID = 0x046D, 0xB042
@@ -99,7 +99,7 @@ def open_device() -> "hid.device":
 
 h = open_device()
 
-call(h, feat_idx: int, func: int, params: bytes = b"") -> bytes:
+def call(h, feat_idx: int, func: int, params: bytes = b"") -> bytes:
     msg = bytes([0x11, DEV_IDX, feat_idx, (func << 4) | SW_ID]) + params
     h.write(msg.ljust(20, b"\0"))
 ```
@@ -108,7 +108,7 @@ call(h, feat_idx: int, func: int, params: bytes = b"") -> bytes:
 
 You can run this script on any system action.
 One use case I thought of is running this script as a Claude Code CLI hook, on `Stop` event.
-Put this into your `settings.xml`:
+Put this into your `settings.json`:
 
 ```json
 "hooks": {
@@ -125,5 +125,5 @@ Put this into your `settings.xml`:
 }
 ```
 
-Remember how Witcher's talisman vibrated in the presence of monsters?
+Remember how the Witcher's medallion vibrated in the presence of monsters?
 Now your mouse can vibrate in the presence of AI slop!
