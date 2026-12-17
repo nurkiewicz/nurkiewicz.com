@@ -16,6 +16,7 @@ Jeśli musisz się zastanowić, jakie jest polskie tłumaczenie, danego pojęcia
 
 | angielski | polskawy | polski |
 |---|---|---|
+| accessibility (_n_) | | dostępność |
 | agents (_n_) | agenci | agenty |
 | agile (_a_) | edżajlowy | zwinny |
 | answer (_n_) |  | odpowiedź |
