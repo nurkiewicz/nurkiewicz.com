@@ -177,6 +177,7 @@ def load_archive(archive: zipfile.ZipFile) -> list[Post]:
                         attachment
                         for attachment in attachments
                         if isinstance(attachment, dict)
+                        and attachment.get("type") != "Link"
                     ),
                     public=isinstance(audiences, list)
                     and PUBLIC_AUDIENCE in audiences,
