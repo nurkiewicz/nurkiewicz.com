@@ -12,7 +12,7 @@ Ograniczamy się do pojęć z zakresu IT.
 Bez ironii, bez korpomowy.
 Zachęcam do współudziału (ang. _contribution_).
 Znaczy [pull requestów](https://github.com/nurkiewicz/nurkiewicz.com/pulls), nie tłumacząc na siłę.
-Jeśli musisz się zastanowić, jakie jest polskie tłumaczenie, danego pojęcia, to prawdopodobnie nie istnieje.
+Jeśli musisz się zastanowić, jakie jest polskie tłumaczenie danego pojęcia, to prawdopodobnie nie istnieje.
 
 | angielski | polskawy | polski |
 |---|---|---|
